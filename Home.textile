@@ -1,0 +1,40 @@
+> 1. *  Python-Decision-Tree-Using-ID3-PlayTennis 
+
+   PlayTennis       Outlook    Temperature  Humidity    Wind
+1,  No               Sunny         Hot       High       Weak
+2,  No               Sunny         Hot       High      Strong
+3,  Yes             Overcast       Hot       High       Weak
+4,  Yes              Rain         Mild       High       Weak
+5,  Yes              Rain         Cool      Normal      Weak
+6,  No               Rain         Cool      Normal     Strong
+7,  Yes             Overcast      Cool      Normal     Strong
+8,  No               Sunny        Mild       High       Weak
+9,  Yes              Sunny        Cool      Normal      Weak
+10, Yes              Rain         Mild      Normal      Weak
+11, Yes              Sunny        Mild      Normal     Strong
+12, Yes            Overcast       Mild       High      Strong
+13, Yes            Overcast       Hot       Normal      Weak
+14, No               Rain         Mild       High      Strong
+
+ID3 ALGORITHM
+
+ID3(Examples, Target attribute, Attributes) 
+Examples are the training examples. Target attribute is the attribute whose value is to be predicted by the tree. Attributes is a list of other attributes that may be tested by the learned decision tree. Returns a decision tree that correctly classifies the given Examples. 
+* Create a Root node for the tree 
+* If all Examples are positive, Return the single-node tree Root, with label = + 
+* If all Examples are negative, Return the single-node tree Root, with label = - 
+* If Attributes is empty, Return the single-node tree Root, with label = most common value of Target attribute in Examples 
+* Otherwise Begin 
+   * A <-- the attribute from Attributes that best* classifies Examples 
+   * The decision attribute for Root --> A 
+   * For each possible value, vi, of A, 
+      * Add a new tree branch below Root, corresponding to the test A = vi 
+      * Let Examples,, be the subset of Examples that have value vi for A 
+      * If Examples,, is empty 
+         * Then below this new branch add a leaf node with label = most common  value 
+            of Target attribute in Examples 
+         * Else below this new branch add the subtree 
+           ID3(Examples,,, Target attribute, Attributes - (A))) 
+* End 
+* Return Root 
+
